@@ -28,6 +28,13 @@ if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must stay one line");
 }
 
+// One sentence, not a fragment glued to a second thought: exactly
+// one sentence-ending mark, and it closes the line.
+const terminators = line.match(/[.!?]/g) ?? [];
+if (terminators.length !== 1 || !/[.!?]$/.test(line)) {
+  throw new Error("entry line must be exactly one sentence");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
 
